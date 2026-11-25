@@ -1,0 +1,52 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    gap: 16px;
+}
+
+.toolsbar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border: 2px solid #000000;
+    background: #ffffff;
+    padding: 8px;
+}
+
+.toolsbar button {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    border: 2px solid #000000;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.controls {
+    display: flex;
+    gap: 16px;
+}
+
+.size-box, .color-box {
+    display: flex;
+    align-items: center;
+    border: 2px solid #000000;
+    background: #ffffff;
+    padding: 10px;
+    gap: 10px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid #000000;
+    background: #ffffff;
+    cursor: crosshair;
+    margin-top: 10px;
+}
