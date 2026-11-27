@@ -50,3 +50,7 @@ canvas {
     cursor: crosshair;
     margin-top: 10px;
 }
+
+.toolsbar button.active {
+    background-color: #a9acb0;
+}
