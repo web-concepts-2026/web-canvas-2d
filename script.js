@@ -6,6 +6,7 @@ const colorInput = document.querySelector("#color");
 const buttons = {
     draw: document.querySelector("#draw"),
     erase: document.querySelector("#erase"),
+    stamp: document.querySelector("#stamp"),
     undo: document.querySelector("#undo"),
     clear: document.querySelector("#clear")
 };
@@ -29,6 +30,7 @@ function SetMode(newMode)
 
     buttons.draw.classList.toggle("active", newMode === "draw");
     buttons.erase.classList.toggle("active", newMode === "erase");
+    buttons.stamp.classList.toggle("active", newMode === "stamp");
 }
 
 function GetPosition(event) 
@@ -67,6 +69,21 @@ function Clear()
     FillCanvas();
 }
 
+function MakeStamp(x, y)
+{
+    const size = Number(sizeInput.value) * 5;
+    ctx.fillStyle = colorInput.value;
+
+    ctx.beginPath();
+
+    ctx.moveTo(x, y - size / 2);
+    ctx.lineTo(x + size / 2, y + size / 2);
+    ctx.lineTo(x - size / 2, y + size / 2);
+
+    ctx.closePath();
+    ctx.fill();
+}
+
 function UseBrush() 
 {
     ctx.lineWidth = Number(sizeInput.value);
@@ -79,6 +96,12 @@ function StartDrawing(event)
     SaveToHistory();
 
     const { x, y } = GetPosition(event);
+
+    if (currMode === "stamp")
+    {
+        MakeStamp(x, y);
+        return;
+    }
 
     canvas.setPointerCapture(event.pointerId);
 
@@ -110,6 +133,7 @@ function StopDrawing(event)
 
 buttons.draw.addEventListener('click', () => SetMode("draw"));
 buttons.erase.addEventListener('click', () => SetMode("erase"));
+buttons.stamp.addEventListener('click', () => SetMode("stamp"));
 buttons.undo.addEventListener('click', () => Undo());
 buttons.clear.addEventListener('click', () => Clear());
 
